@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-141255-C6F0-DDMOGTwoDirectedCyclesFourAttachmentVerticesMinimumLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In Question 1.10 take $p=2$ and $s=4$. For a fixed finite difference distance magic oriented base $G$ with a given difference distance magic labeling $g$, call $L\\ge 3$ feasible if two vertex-disjoint directed $L$-cycles form an ornament on $(G,g)$ with exactly four attachment vertices. Prove that on every such labeled base of order $n\\ge 4$, length $8$ is feasible and every feasible length is at least $8$. Show that for $n<4$ there is no feasible length.",
+          "title": "Minimum common length of two directed cycles with exactly four attachment vertices",
+          "value": "Determines how long two directed cycles must be to balance at four attachment vertices. The sharp construction gives two directed octagons on every eligible DDM base with its given labeling."
+        },
+        "zh": {
+          "statement": "在问题 1.10 中取 $p=2$、$s=4$。固定任意有限差分距离魔术有向底图 $G$ 及其给定的差分距离魔术标号 $g$。如果两个顶点互不相交、长度均为 $L\\ge 3$ 的有向环能在 $(G,g)$ 上构成恰有四个连接点的饰件，就称 $L$ 可行。证明对于每个这样的 $n\\ge 4$ 阶带标号底图，$L=8$ 可行，且任意可行的环长均至少为 $8$。证明 $n<4$ 时没有可行环长。",
+          "title": "两个有向环构成恰有四个连接点的饰件时的最小共同环长",
+          "value": "确定两个有向环在四个连接点达到权重平衡所需的最小共同环长，并在每个符合阶数条件的给定标号底图上用两个有向八边形达到下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, §1.2, Question 1.10 at p = 2 and s = 4, under Definitions 1.1–1.2 and 1.4–1.5.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10. Their Theorem 2.1 and Example 2.2 give two-cycle constructions at three and two attachment vertices, respectively. Corollary 2.9 determines the minimum for four cycles at four attachment vertices. TrureTuring's fixed declaration twoCycles_fourNode_minimum supplies the sharp lower bound for two cycles and attains it on each given labeled base of order at least four.",
+        "revision": "21e2ddca260a78847df4d5d8ce756c8fc560fde1",
+        "sha256": "1ba01ebc17329005c249435fd1b2065c489b408422f111e633326b73a4253281"
+      },
+      "state": "preparing",
+      "target_digest": "cb23fc19392cbc3508ccac17ab5d1eecbceed12ea4b1d0c44d610e54bfb4546d"
+    }
+  }
 }
