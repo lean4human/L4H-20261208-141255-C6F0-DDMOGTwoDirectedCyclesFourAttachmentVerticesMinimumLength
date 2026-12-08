@@ -24,6 +24,30 @@
           "value": "确定两个有向环在四个连接点达到权重平衡所需的最小共同环长，并在每个符合阶数条件的给定标号底图上用两个有向八边形达到下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Edgeless bases and isolates are allowed. The cardinality bound handles orders zero through three. The first eligible order is four. The domain of directed cycle lengths starts at three.",
+        "correspondence": {
+          "conclusion": "On each fixed labeled base of order at least four the least feasible common length is eight. At smaller orders no length is feasible.",
+          "correspondence": "Feasible uses the exact two disjoint successor cycles and the unshifted weighted join. IsLeast expresses attainment and the universal lower bound. The second conjunct excludes smaller bases.",
+          "definitions": "Definitions 1.1–1.2 specify finite simple orientations and consecutive DDM labels. Definitions 1.4–1.5 specify the unshifted weighted sum, preservation of both labelings, and exactly four incident base vertices.",
+          "hypotheses": "A finite oriented DDM base with its given labeling, and two consistently directed cycles of common length L at least three. The cycles have bijective consecutive labels above the base labels.",
+          "reviewer": "site-review-1QnHdfBrsnu851b59XHcDrfIorDr7HIeSqJypLCd27Q",
+          "scope": "Question 1.10 at p=2 and s=4, with the labeled base fixed as in Definition 1.5. Taking the edgeless order-four base also recovers the minimum over all bases.",
+          "source_statement": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, p. 4, Question 1.10 at p=2 and s=4."
+        },
+        "dependencies": "arXiv:2611.10196v1, Definitions 1.1–1.2 and 1.4–1.5, and Question 1.10. The target uses Mathlib. The proof imports the fixed upstream declaration and uses both its attainment and lower-bound conjuncts.",
+        "domains": "Finite vertex types with asymmetric adjacency, integer labels, and natural base order and cycle length. Both cycles are enumerated by Fin 2 × Fin L.",
+        "evidence": {
+          "audit_sha256": "6e9d563568995cac1457d0d1c03a9a2a0cae00b1e143615ede062686ae1e978e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ce195ccbff3c6f5257986731d24e8a77ccdbf02b4b2dc0ac6a39b24168c3c8b8"
+        },
+        "nonvacuity": "The fixed Lean theorem gives two directed octagons on every eligible labeled base. An additional check applies the theorem to the edgeless order-four base.",
+        "preparer": "site-publication-21e2ddca260a78847df4d5d8ce756c8fc560fde1",
+        "reviewer": "site-review-1QnHdfBrsnu851b59XHcDrfIorDr7HIeSqJypLCd27Q",
+        "source_sha256": "1ba01ebc17329005c249435fd1b2065c489b408422f111e633326b73a4253281",
+        "target_digest": "cb23fc19392cbc3508ccac17ab5d1eecbceed12ea4b1d0c44d610e54bfb4546d"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "21e2ddca260a78847df4d5d8ce756c8fc560fde1",
         "sha256": "1ba01ebc17329005c249435fd1b2065c489b408422f111e633326b73a4253281"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb23fc19392cbc3508ccac17ab5d1eecbceed12ea4b1d0c44d610e54bfb4546d"
     }
   }
