@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Edgeless bases and isolated vertices are allowed. The common weight on every nonempty base is zero because the label-weighted sum of weights cancels arc by arc and the labels are positive. The empty base satisfies the common-weight condition with zero.",
+      "clause": "fixed-oriented-ddm-base",
+      "conclusion": "The original labeling remains fixed throughout the weighted join.",
+      "definitions": "Asymmetric adjacency represents an orientation of a simple graph. The target takes the difference of incoming and outgoing neighbor label sums and a bijection onto the integers 1 through n.",
+      "dependencies": "Mathlib Digraph, finite sums and integer intervals.",
+      "hypotheses": "The orientation is asymmetric and the label function gives the same weight at each vertex.",
+      "nonvacuity": "The extra Lean check uses the edgeless base of order four with its consecutive labeling.",
+      "quantifiers": "The statement is universal over the finite base, its orientation, and each given DDM labeling.",
+      "scope_and_credit": "Section 1.1 and Definitions 1.1–1.2. Definition 1.2 credits Altman et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At L ≥ 3 each predecessor differs from the corresponding successor. Thus their label difference is nonzero under a bijection.",
+      "clause": "two-directed-cycles",
+      "conclusion": "The ornament is the paper’s two consistently directed cycles.",
+      "definitions": "Fin 2 indexes the components and the successor on Fin L orients each component cyclically. The sum type used by the join keeps the base and cycle vertices distinct.",
+      "dependencies": "Fin addition and the disjoint sum of the base and cycle vertex types.",
+      "hypotheses": "Feasible requires 3 ≤ L and a labeling of this particular disjoint union.",
+      "nonvacuity": "Two length-eight cycles give a witness.",
+      "quantifiers": "A feasible length has precisely two cycle components of one common length.",
+      "scope_and_credit": "Question 1.10 at p = 2. Section 2 uses consistently directed cycle copies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two label intervals are disjoint and all labels are positive.",
+      "clause": "cycle-label-interval",
+      "conclusion": "Sum.elim g h preserves the two labelings and the combined labeling uses each label consecutively.",
+      "definitions": "Set.BijOn uses the interval above the base labels. The cycle vertex count is 2L.",
+      "dependencies": "The fixed proof’s cycle-label correspondence and table witness.",
+      "hypotheses": "The given base labeling uses 1 through n.",
+      "nonvacuity": "The two octagon offset lists together use 1 through 16 once each.",
+      "quantifiers": "Feasibility existentially quantifies over a single labeling of the disjoint union of both cycles.",
+      "scope_and_credit": "Definition 1.5, credited to Aceska, Lort and Ripperger in reference [2].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero internal weight creates no joining arc. A magnitude exceeding n makes the labeling infeasible.",
+      "clause": "unshifted-weighted-join",
+      "conclusion": "The two original arc sets are preserved, and a joining arc contributes the opposite of the internal weight at its cycle endpoint.",
+      "definitions": "Positive weight sends an arc to the base. Negative weight receives an arc from the base. IsAttachment separately enforces that every nonzero magnitude has a matching base label.",
+      "dependencies": "Section 1.1, Definition 1.4, and the fixed upstream weighted-sum correspondence.",
+      "hypotheses": "The shift is zero and all base labels are positive.",
+      "nonvacuity": "The octagon witness fits all permitted bases with n ≥ 4.",
+      "quantifiers": "For each cycle vertex with internal weight of magnitude a>0, the unique base vertex labeled a is joined to it.",
+      "scope_and_credit": "Definition 1.4 credits Aceska et al. [1], and Definition 1.5 takes the unshifted sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All four labels may be chosen freely subject to being realized within the base. The attainment witness uses labels 1 through 4.",
+      "clause": "exactly-four-attachment-vertices",
+      "conclusion": "Feasibility imposes the DDM condition together with the precise attachment cardinality.",
+      "definitions": "The finite set filters base vertices by incidence to either orientation of a joining arc. The join itself must have asymmetric adjacency and a DDM combined labeling.",
+      "dependencies": "Definition 1.5 and the upstream correspondence between attachment sites and magnitudes.",
+      "hypotheses": "The two original labelings and both arc sets are retained.",
+      "nonvacuity": "The Lean witness has four realized nonzero weight magnitudes with signed label sums equal at each.",
+      "quantifiers": "Exactly four distinct base vertices meet at least one joining arc under the chosen labeling.",
+      "scope_and_credit": "Question 1.10 at s = 4 under Definition 1.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length below six fails by cardinality, six fails by the singleton label bounds, and seven fails by parity.",
+      "clause": "attainment-and-sharp-bound",
+      "conclusion": "The least common length is 8 on every eligible base.",
+      "definitions": "IsLeast includes both membership and the lower bound on the feasibility set.",
+      "dependencies": "TrureTuring DDMOGFourNodeOrnaments.twoCycles_fourNode_minimum, commit 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+      "hypotheses": "Feasibility is the exact unshifted four-site attachment predicate for two directed L-cycles.",
+      "nonvacuity": "The fixed Lean theorem constructs the length-eight witness on every eligible base. Its instance on the edgeless order-four base also answers the minimum over some base.",
+      "quantifiers": "For each fixed labeled base of order at least four, membership at 8 and a lower bound for every feasible L hold.",
+      "scope_and_credit": "The four paper authors pose the general question. Their Corollary 2.9 uses the related twelve-label obstruction at four cycles. The fixed TrureTuring declaration settles this two-cycle instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This includes orders zero through three.",
+      "clause": "small-base-impossibility",
+      "conclusion": "The set of feasible lengths is empty at all base orders below four.",
+      "definitions": "The four attachment vertices form a subset of the finite base vertex type.",
+      "dependencies": "The fixed TrureTuring theorem proves four realized magnitudes belong to the range of the base labels.",
+      "hypotheses": "Every feasible attachment has precisely four vertices incident to the joining arcs.",
+      "nonvacuity": "Order four is attainable on an edgeless base.",
+      "quantifiers": "Every feasible length on any fixed labeled base forces the base to have at least four vertices.",
+      "scope_and_credit": "The boundary follows from Definition 1.5 and is included in the specialization of Question 1.10.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce195ccbff3c6f5257986731d24e8a77ccdbf02b4b2dc0ac6a39b24168c3c8b8",
+  "repository": "lean4human/L4H-20261208-141255-C6F0-DDMOGTwoDirectedCyclesFourAttachmentVerticesMinimumLength",
+  "reviewer_operation": "site-review-1QnHdfBrsnu851b59XHcDrfIorDr7HIeSqJypLCd27Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1.2 poses the minimum common length for positive p and s. The frozen manuscript fixes p=2 and s=4 using the given labeled base of Definition 1.5. Definitions 1.1–1.2 and 1.4–1.5 determine the label intervals, weight sign, joining rule, combined DDM condition and exact attachment count. The verified target expresses an attained least length of eight for every eligible base and rules out smaller orders. The theorem also gives the minimum over some base by using the edgeless order-four base. Theorem 2.1 and Example 2.2 address other attachment counts at two cycles, and Corollary 2.9 addresses four cycles at four sites. The complete answer to this instance comes from the separately credited fixed TrureTuring declaration.",
+  "source_digest": "1ba01ebc17329005c249435fd1b2065c489b408422f111e633326b73a4253281",
+  "target_id": "proposition"
+}
